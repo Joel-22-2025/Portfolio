@@ -3,6 +3,7 @@ import eleves from '../assets/eleves.PNG';
 import signal from '../assets/signal.PNG';
 import maman from '../assets/maman.PNG';
 import contact from '../assets/contact.png';
+import prunelle from '../assets/prunelle.PNG';
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from 'react';
@@ -50,6 +51,15 @@ const projects = [
     description: "Application de gestion de contacts réalisée ave NEXT.js, offrant une interface moderne et réactive pour la gestion des informations personnelles.",
     link: "https://contact-book-bodjrenou-joels-projects.vercel.app/",
     tags: ["Next.js", "Tailwind CSS", "Vercel"],
+    category: "Interface",
+    delay: 300,
+  },
+  {
+    img: prunelle,
+    title: "Pharmacie La Prunelle de Dieu",
+    description: "Application offrant la gestion des médicaments, des stocks, l'enregistrement d'une vente, la génération d'une facture de vente, la gestion des utilisateurs pas un administrateur...  ",
+    link: "https://laprunelle-tan.vercel.app/",
+    tags: ["React", "Tailwind CSS", "Firebase"],
     category: "Interface",
     delay: 300,
   },
