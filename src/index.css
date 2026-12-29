@@ -1,19 +1,134 @@
 @import "tailwindcss";
-.font-poppins  {
-  font-family: "Poppins", sans-serif;
-}
-.font-inter {
-  font-family: "Inter", sans-serif;
-}
-.poppins-light {
-  font-family: "Poppins", sans-serif;
-  font-weight: 300;
-  font-style: normal;
-}
-.poppins-regular {
-  font-family: "Poppins", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+
+@theme {
+  --font-sans: "Poppins", sans-serif;
+  --font-tech: "Orbitron", "Poppins", sans-serif;
+  --color-nuit: #0a0a12;
+  --color-clair: #f1f1f3;
 }
 
+/* Couleurs propres à chaque profil, choisies par l'attribut data-profil de <html>. */
+:root {
+  --degrade: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4);
+  --degrade-bouton: linear-gradient(90deg, #2563eb, #0891b2, #7c3aed);
+}
 
+[data-profil="designer"] {
+  --degrade: linear-gradient(90deg, #00f0ff, #5773ff, #ff007a);
+  --degrade-bouton: linear-gradient(90deg, #2563eb, #9333ea);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-nuit);
+    color: var(--color-clair);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #06b6d4;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility bouton-degrade {
+  background: var(--degrade-bouton);
+}
+
+@utility defilement {
+  & > ul {
+    animation: defiler 30s linear infinite;
+  }
+
+  &:hover > ul {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    overflow-x: auto;
+
+    & > ul {
+      animation: none;
+    }
+  }
+}
+
+@keyframes defiler {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@utility texte-degrade {
+  background: var(--degrade);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility holographique {
+  background: linear-gradient(
+    135deg,
+    rgb(0 240 255 / 0.1) 0%,
+    rgb(87 115 255 / 0.1) 50%,
+    rgb(255 0 122 / 0.1) 100%
+  );
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.2);
+}
+
+@utility lien-nav {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--degrade);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+  }
+
+  &:hover::after,
+  &[aria-current]::after {
+    width: 100%;
+  }
+}
+
+@utility champ {
+  width: 100%;
+  border: 1px solid var(--color-gray-700);
+  border-radius: 0.75rem;
+  background-color: var(--color-gray-900);
+  padding: 0.75rem 1.25rem;
+  color: white;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  &:focus {
+    border-color: var(--color-blue-500);
+    outline: none;
+    box-shadow: 0 0 0 1px var(--color-blue-500);
+  }
+}
